@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "metrics": [
+    {
+      "id": "total_revenue",
+      "label": "Total Revenue",
+      "source": "dbo.sales_orders",
+      "aggregation": "sum",
+      "column": "revenue",
+      "format": "currency",
+      "description": "Sum of revenue across matching orders."
+    },
+    {
+      "id": "total_refunds",
+      "label": "Total Refunds",
+      "source": "dbo.sales_orders",
+      "aggregation": "sum",
+      "column": "refund_amount",
+      "format": "currency",
+      "description": "Sum of refund amount across matching orders."
+    },
+    {
+      "id": "order_count",
+      "label": "Order Count",
+      "source": "dbo.sales_orders",
+      "aggregation": "count",
+      "format": "integer",
+      "description": "Count of matching order rows."
+    },
+    {
+      "id": "avg_order_value",
+      "label": "Average Order Value",
+      "source": "dbo.sales_orders",
+      "aggregation": "avg",
+      "column": "revenue",
+      "format": "currency",
+      "description": "Average revenue per order."
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "revenue_by_branch",
+      "description": "Revenue grouped by branch for a date range.",
+      "metricIds": ["total_revenue"],
+      "groupBy": ["dbo.branches.branch_name"]
+    },
+    {
+      "name": "refunds_by_department",
+      "description": "Refund totals by department.",
+      "metricIds": ["total_refunds"],
+      "groupBy": ["dbo.departments.department_name"]
+    },
+    {
+      "name": "top_customers",
+      "description": "Top customers by revenue.",
+      "metricIds": ["total_revenue"],
+      "groupBy": ["dbo.customers.customer_name"]
+    }
+  ]
+}

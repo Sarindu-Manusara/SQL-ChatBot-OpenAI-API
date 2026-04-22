@@ -1,0 +1,11 @@
+.next
+node_modules
+coverage
+.env
+.env.local
+.vercel
+dist
+*.log
+data/app.db
+data/app.db-*
+data/semantic/*.jsonl

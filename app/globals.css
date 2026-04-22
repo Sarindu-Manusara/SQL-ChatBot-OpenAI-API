@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: 208 44% 98%;
+  --foreground: 222 39% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 39% 11%;
+  --primary: 196 89% 45%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 198 34% 92%;
+  --secondary-foreground: 222 39% 11%;
+  --muted: 205 28% 94%;
+  --muted-foreground: 215 16% 36%;
+  --accent: 173 54% 87%;
+  --accent-foreground: 172 85% 13%;
+  --border: 205 24% 86%;
+  --input: 205 24% 86%;
+  --ring: 196 89% 45%;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 219 29% 11%;
+  --foreground: 210 40% 98%;
+  --card: 219 29% 13%;
+  --card-foreground: 210 40% 98%;
+  --primary: 188 94% 57%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 217 27% 20%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 24% 18%;
+  --muted-foreground: 215 20% 70%;
+  --accent: 167 56% 17%;
+  --accent-foreground: 170 61% 85%;
+  --border: 217 21% 23%;
+  --input: 217 21% 23%;
+  --ring: 188 94% 57%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.92)),
+    radial-gradient(circle at top left, rgba(8, 145, 178, 0.14), transparent 30%),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 24%),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.dark body {
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.98)),
+    radial-gradient(circle at top left, rgba(6, 182, 212, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 28%),
+    hsl(var(--background));
+}
+
+.prose pre {
+  @apply overflow-x-auto rounded-2xl border bg-slate-950 p-4 text-slate-100;
+}
+
+.prose code {
+  @apply rounded bg-slate-100 px-1.5 py-0.5 text-sm dark:bg-slate-800;
+}

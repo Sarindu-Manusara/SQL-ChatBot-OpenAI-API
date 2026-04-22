@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "defaultSource": "dbo.sales_orders",
+  "sources": [
+    {
+      "name": "dbo.sales_orders",
+      "type": "table",
+      "allowed": true,
+      "description": "Order-level sales facts for revenue, refunds, quantities, and channels.",
+      "businessQuestions": [
+        "Show total sales for last month by branch",
+        "List top 10 customers by revenue in March",
+        "Why did online orders drop yesterday?"
+      ],
+      "primaryKey": "order_id",
+      "defaultDateColumn": "order_date",
+      "defaultLimit": 100,
+      "columns": [
+        { "name": "order_id", "dataType": "int", "description": "Order primary key", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "order_date", "dataType": "datetime", "description": "Order timestamp", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "branch_id", "dataType": "int", "description": "Branch foreign key", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "department_id", "dataType": "int", "description": "Department foreign key", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "customer_id", "dataType": "int", "description": "Customer foreign key", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "product_id", "dataType": "int", "description": "Product foreign key", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "channel", "dataType": "nvarchar", "description": "Sales channel", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "quantity", "dataType": "int", "description": "Units sold", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "revenue", "dataType": "decimal", "description": "Gross revenue amount", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "refund_amount", "dataType": "decimal", "description": "Refund value", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "status", "dataType": "nvarchar", "description": "Order status", "selectable": true, "filterable": true, "groupable": true }
+      ],
+      "semanticColumns": [],
+      "synonyms": ["sales", "orders", "transactions", "revenue"],
+      "joinHints": [
+        "dbo.sales_orders.branch_id = dbo.branches.branch_id",
+        "dbo.sales_orders.department_id = dbo.departments.department_id",
+        "dbo.sales_orders.customer_id = dbo.customers.customer_id",
+        "dbo.sales_orders.product_id = dbo.products.product_id"
+      ]
+    },
+    {
+      "name": "dbo.branches",
+      "type": "table",
+      "allowed": true,
+      "description": "Branch dimension with region and branch names.",
+      "businessQuestions": ["Compare branch performance"],
+      "primaryKey": "branch_id",
+      "defaultLimit": 25,
+      "columns": [
+        { "name": "branch_id", "dataType": "int", "description": "Branch primary key", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "branch_name", "dataType": "nvarchar", "description": "Branch display name", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "region", "dataType": "nvarchar", "description": "Region label", "selectable": true, "filterable": true, "groupable": true }
+      ],
+      "semanticColumns": [],
+      "synonyms": ["branch", "location", "store"],
+      "joinHints": []
+    },
+    {
+      "name": "dbo.departments",
+      "type": "table",
+      "allowed": true,
+      "description": "Department dimension for business line reporting.",
+      "businessQuestions": ["Which department had the highest refunds this week?"],
+      "primaryKey": "department_id",
+      "defaultLimit": 25,
+      "columns": [
+        { "name": "department_id", "dataType": "int", "description": "Department primary key", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "department_name", "dataType": "nvarchar", "description": "Department display name", "selectable": true, "filterable": true, "groupable": true }
+      ],
+      "semanticColumns": [],
+      "synonyms": ["department", "team", "business unit"],
+      "joinHints": []
+    },
+    {
+      "name": "dbo.customers",
+      "type": "table",
+      "allowed": true,
+      "description": "Customer dimension with segment labels.",
+      "businessQuestions": ["List top customers by revenue"],
+      "primaryKey": "customer_id",
+      "defaultLimit": 25,
+      "columns": [
+        { "name": "customer_id", "dataType": "int", "description": "Customer primary key", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "customer_name", "dataType": "nvarchar", "description": "Customer display name", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "segment", "dataType": "nvarchar", "description": "Segment category", "selectable": true, "filterable": true, "groupable": true }
+      ],
+      "semanticColumns": [],
+      "synonyms": ["customer", "account", "buyer"],
+      "joinHints": []
+    },
+    {
+      "name": "dbo.products",
+      "type": "table",
+      "allowed": true,
+      "description": "Product dimension for ranking and mix analysis.",
+      "businessQuestions": ["Show top products by revenue"],
+      "primaryKey": "product_id",
+      "defaultLimit": 25,
+      "columns": [
+        { "name": "product_id", "dataType": "int", "description": "Product primary key", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "product_name", "dataType": "nvarchar", "description": "Product display name", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "category", "dataType": "nvarchar", "description": "Product category", "selectable": true, "filterable": true, "groupable": true }
+      ],
+      "semanticColumns": [],
+      "synonyms": ["product", "sku", "item"],
+      "joinHints": []
+    },
+    {
+      "name": "dbo.shipment_notes",
+      "type": "table",
+      "allowed": true,
+      "description": "Shipment note text and delay observations for hybrid semantic analysis.",
+      "businessQuestions": [
+        "Search notes mentioning delayed shipments",
+        "Find shipment delay notes from last week and summarize the branches most affected"
+      ],
+      "primaryKey": "note_id",
+      "defaultDateColumn": "created_at",
+      "defaultLimit": 50,
+      "columns": [
+        { "name": "note_id", "dataType": "int", "description": "Note primary key", "selectable": true, "filterable": true, "groupable": false },
+        { "name": "order_id", "dataType": "int", "description": "Related order id", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "branch_id", "dataType": "int", "description": "Branch foreign key", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "created_at", "dataType": "datetime", "description": "Note creation timestamp", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "delay_category", "dataType": "nvarchar", "description": "Delay category tag", "selectable": true, "filterable": true, "groupable": true },
+        { "name": "note_text", "dataType": "nvarchar", "description": "Free-text shipment note", "selectable": true, "filterable": true, "groupable": false, "semanticEnabled": true }
+      ],
+      "semanticColumns": ["note_text"],
+      "synonyms": ["notes", "comments", "shipment delays", "log"],
+      "joinHints": ["dbo.shipment_notes.branch_id = dbo.branches.branch_id"]
+    }
+  ]
+}

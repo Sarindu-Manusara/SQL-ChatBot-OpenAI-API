@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "terms": {
+    "sales": ["dbo.sales_orders", "total_revenue"],
+    "revenue": ["dbo.sales_orders.revenue", "total_revenue"],
+    "refunds": ["dbo.sales_orders.refund_amount", "total_refunds"],
+    "branches": ["dbo.branches", "dbo.sales_orders.branch_id"],
+    "departments": ["dbo.departments", "dbo.sales_orders.department_id"],
+    "customers": ["dbo.customers", "dbo.sales_orders.customer_id"],
+    "products": ["dbo.products", "dbo.sales_orders.product_id"],
+    "shipment notes": ["dbo.shipment_notes", "dbo.shipment_notes.note_text"],
+    "delay": ["dbo.shipment_notes.note_text", "dbo.shipment_notes.delay_category"]
+  }
+}

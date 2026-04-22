@@ -1,0 +1,23 @@
+{
+  "chats": [],
+  "messages": [],
+  "queryLogs": [
+    {
+      "id": "-VsBmqT1zsdDt6yf3SiAf",
+      "requestId": "test-request",
+      "chatId": "test-chat",
+      "eventType": "sql_execution",
+      "payloadJson": "{\"level\":\"info\",\"event\":\"sql_execution\",\"requestId\":\"test-request\",\"chatId\":\"test-chat\",\"timestamp\":\"2026-04-22T07:44:10.686Z\",\"source\":\"demo\",\"rowCount\":3,\"sql\":\"SELECT TOP (10)\\ns1.[branch_name] AS [branch_name],\\n       SUM(s0.[revenue]) AS [total_revenue]\\nFROM [dbo].[sales_orders] s0\\nINNER JOIN [dbo].[branches] s1 ON s0.[branch_id] = s1.[branch_id]\\nWHERE s0.[order_date] >= @p0 AND s0.[order_date] < @p1\\n GROUP BY s1.[branch_name]\\n ORDER BY [total_revenue] DESC\"}",
+      "createdAt": "2026-04-22T07:44:10.687Z"
+    },
+    {
+      "id": "cDTHOkusmL3PjkpBLb_JC",
+      "requestId": "test-request",
+      "chatId": "test-chat",
+      "eventType": "sql_execution",
+      "payloadJson": "{\"level\":\"info\",\"event\":\"sql_execution\",\"requestId\":\"test-request\",\"chatId\":\"test-chat\",\"timestamp\":\"2026-04-22T07:16:11.056Z\",\"source\":\"demo\",\"rowCount\":3,\"sql\":\"SELECT TOP (10)\\ns1.[branch_name] AS [branch_name],\\n       SUM(s0.[revenue]) AS [total_revenue]\\nFROM [dbo].[sales_orders] s0\\nINNER JOIN [dbo].[branches] s1 ON s0.[branch_id] = s1.[branch_id]\\nWHERE s0.[order_date] >= @p0 AND s0.[order_date] < @p1\\n GROUP BY s1.[branch_name]\\n ORDER BY [total_revenue] DESC\"}",
+      "createdAt": "2026-04-22T07:16:11.058Z"
+    }
+  ],
+  "appSettings": {}
+}

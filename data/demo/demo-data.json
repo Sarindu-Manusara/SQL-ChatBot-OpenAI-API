@@ -1,0 +1,57 @@
+{
+  "dbo.branches": [
+    { "branch_id": 1, "branch_name": "Colombo Central", "region": "West" },
+    { "branch_id": 2, "branch_name": "Kandy Hub", "region": "Central" },
+    { "branch_id": 3, "branch_name": "Galle South", "region": "South" }
+  ],
+  "dbo.departments": [
+    { "department_id": 1, "department_name": "Retail" },
+    { "department_id": 2, "department_name": "Wholesale" },
+    { "department_id": 3, "department_name": "Online" }
+  ],
+  "dbo.customers": [
+    { "customer_id": 1, "customer_name": "Acme Foods", "segment": "Enterprise" },
+    { "customer_id": 2, "customer_name": "Blue Harbor Stores", "segment": "Mid Market" },
+    { "customer_id": 3, "customer_name": "Crescent Hotels", "segment": "Enterprise" },
+    { "customer_id": 4, "customer_name": "Delta Retail Group", "segment": "SMB" }
+  ],
+  "dbo.products": [
+    { "product_id": 1, "product_name": "Smart Fridge", "category": "Appliances" },
+    { "product_id": 2, "product_name": "Express Blender", "category": "Kitchen" },
+    { "product_id": 3, "product_name": "Air Purifier Max", "category": "Home" },
+    { "product_id": 4, "product_name": "Eco Dishwasher", "category": "Appliances" }
+  ],
+  "dbo.sales_orders": [
+    { "order_id": 101, "order_date": "2026-03-02T09:15:00Z", "branch_id": 1, "department_id": 1, "customer_id": 1, "product_id": 1, "channel": "in_store", "quantity": 4, "revenue": 11800, "refund_amount": 0, "status": "completed" },
+    { "order_id": 102, "order_date": "2026-03-04T11:20:00Z", "branch_id": 2, "department_id": 2, "customer_id": 2, "product_id": 2, "channel": "online", "quantity": 8, "revenue": 8400, "refund_amount": 200, "status": "completed" },
+    { "order_id": 103, "order_date": "2026-03-07T13:00:00Z", "branch_id": 1, "department_id": 3, "customer_id": 3, "product_id": 3, "channel": "online", "quantity": 6, "revenue": 12900, "refund_amount": 0, "status": "completed" },
+    { "order_id": 104, "order_date": "2026-03-11T08:10:00Z", "branch_id": 3, "department_id": 1, "customer_id": 4, "product_id": 4, "channel": "in_store", "quantity": 3, "revenue": 5400, "refund_amount": 0, "status": "completed" },
+    { "order_id": 105, "order_date": "2026-03-15T10:05:00Z", "branch_id": 2, "department_id": 2, "customer_id": 1, "product_id": 1, "channel": "online", "quantity": 5, "revenue": 14600, "refund_amount": 800, "status": "completed" },
+    { "order_id": 106, "order_date": "2026-03-18T16:30:00Z", "branch_id": 3, "department_id": 1, "customer_id": 2, "product_id": 3, "channel": "in_store", "quantity": 7, "revenue": 9100, "refund_amount": 0, "status": "completed" },
+    { "order_id": 107, "order_date": "2026-03-23T12:40:00Z", "branch_id": 1, "department_id": 3, "customer_id": 4, "product_id": 2, "channel": "online", "quantity": 9, "revenue": 11200, "refund_amount": 1200, "status": "refunded" },
+    { "order_id": 108, "order_date": "2026-03-28T15:15:00Z", "branch_id": 2, "department_id": 2, "customer_id": 3, "product_id": 4, "channel": "online", "quantity": 4, "revenue": 7700, "refund_amount": 0, "status": "completed" },
+    { "order_id": 109, "order_date": "2026-03-30T09:45:00Z", "branch_id": 1, "department_id": 1, "customer_id": 2, "product_id": 1, "channel": "in_store", "quantity": 10, "revenue": 19500, "refund_amount": 0, "status": "completed" },
+    { "order_id": 110, "order_date": "2026-03-31T18:25:00Z", "branch_id": 3, "department_id": 3, "customer_id": 1, "product_id": 2, "channel": "online", "quantity": 2, "revenue": 2600, "refund_amount": 0, "status": "completed" },
+    { "order_id": 111, "order_date": "2026-04-01T09:00:00Z", "branch_id": 1, "department_id": 1, "customer_id": 3, "product_id": 4, "channel": "in_store", "quantity": 6, "revenue": 12100, "refund_amount": 0, "status": "completed" },
+    { "order_id": 112, "order_date": "2026-04-03T14:05:00Z", "branch_id": 2, "department_id": 3, "customer_id": 4, "product_id": 3, "channel": "online", "quantity": 5, "revenue": 8300, "refund_amount": 0, "status": "completed" },
+    { "order_id": 113, "order_date": "2026-04-06T10:20:00Z", "branch_id": 3, "department_id": 2, "customer_id": 2, "product_id": 1, "channel": "online", "quantity": 3, "revenue": 8700, "refund_amount": 500, "status": "completed" },
+    { "order_id": 114, "order_date": "2026-04-10T12:50:00Z", "branch_id": 2, "department_id": 1, "customer_id": 1, "product_id": 2, "channel": "in_store", "quantity": 8, "revenue": 9600, "refund_amount": 0, "status": "completed" },
+    { "order_id": 115, "order_date": "2026-04-15T07:40:00Z", "branch_id": 1, "department_id": 3, "customer_id": 2, "product_id": 3, "channel": "online", "quantity": 7, "revenue": 13900, "refund_amount": 0, "status": "completed" },
+    { "order_id": 116, "order_date": "2026-04-18T11:30:00Z", "branch_id": 3, "department_id": 2, "customer_id": 4, "product_id": 1, "channel": "online", "quantity": 2, "revenue": 6100, "refund_amount": 0, "status": "completed" },
+    { "order_id": 117, "order_date": "2026-04-20T09:10:00Z", "branch_id": 1, "department_id": 3, "customer_id": 1, "product_id": 4, "channel": "online", "quantity": 4, "revenue": 9200, "refund_amount": 0, "status": "completed" },
+    { "order_id": 118, "order_date": "2026-04-21T09:00:00Z", "branch_id": 1, "department_id": 3, "customer_id": 3, "product_id": 2, "channel": "online", "quantity": 1, "revenue": 1200, "refund_amount": 0, "status": "completed" },
+    { "order_id": 119, "order_date": "2026-04-21T11:00:00Z", "branch_id": 2, "department_id": 3, "customer_id": 4, "product_id": 2, "channel": "online", "quantity": 1, "revenue": 900, "refund_amount": 0, "status": "completed" },
+    { "order_id": 120, "order_date": "2026-04-21T14:00:00Z", "branch_id": 3, "department_id": 3, "customer_id": 2, "product_id": 3, "channel": "online", "quantity": 1, "revenue": 850, "refund_amount": 0, "status": "completed" },
+    { "order_id": 121, "order_date": "2026-04-22T09:00:00Z", "branch_id": 1, "department_id": 3, "customer_id": 1, "product_id": 2, "channel": "online", "quantity": 8, "revenue": 11800, "refund_amount": 0, "status": "completed" },
+    { "order_id": 122, "order_date": "2026-04-22T10:30:00Z", "branch_id": 2, "department_id": 3, "customer_id": 3, "product_id": 1, "channel": "online", "quantity": 6, "revenue": 9300, "refund_amount": 0, "status": "completed" },
+    { "order_id": 123, "order_date": "2026-04-22T13:45:00Z", "branch_id": 3, "department_id": 1, "customer_id": 4, "product_id": 4, "channel": "in_store", "quantity": 5, "revenue": 9800, "refund_amount": 0, "status": "completed" }
+  ],
+  "dbo.shipment_notes": [
+    { "note_id": 1, "order_id": 115, "branch_id": 1, "created_at": "2026-04-15T08:00:00Z", "delay_category": "carrier_delay", "note_text": "Carrier missed the morning pickup and delayed outbound shipment by 6 hours." },
+    { "note_id": 2, "order_id": 116, "branch_id": 3, "created_at": "2026-04-18T12:00:00Z", "delay_category": "inventory_hold", "note_text": "Shipment delayed because replacement filters were still in quality inspection." },
+    { "note_id": 3, "order_id": 117, "branch_id": 1, "created_at": "2026-04-20T09:40:00Z", "delay_category": "weather", "note_text": "Heavy rain caused a delayed shipment and rerouted the dispatch van." },
+    { "note_id": 4, "order_id": 118, "branch_id": 1, "created_at": "2026-04-21T09:20:00Z", "delay_category": "carrier_delay", "note_text": "Customer reported delayed shipment notice after courier backlog in Colombo Central." },
+    { "note_id": 5, "order_id": 119, "branch_id": 2, "created_at": "2026-04-21T11:30:00Z", "delay_category": "address_issue", "note_text": "Delivery note mentions delayed shipment because address confirmation was pending." },
+    { "note_id": 6, "order_id": 120, "branch_id": 3, "created_at": "2026-04-21T14:30:00Z", "delay_category": "carrier_delay", "note_text": "Late truck arrival created another delayed shipment case for Galle South." }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "defaultSource": "dbo.sales_orders",
+  "sources": [
+    {
+      "name": "dbo.sales_orders",
+      "type": "table",
+      "allowed": true,
+      "description": "Order-level facts including revenue, refunds, quantities, sales channel, and foreign keys to branch, department, customer, and product dimensions.",
+      "businessQuestions": [
+        "Show total sales for last month by branch",
+        "Which department had the highest refunds this week?"
+      ],
+      "primaryKey": "order_id",
+      "defaultDateColumn": "order_date",
+      "defaultLimit": 100,
+      "columns": [
+        {
+          "name": "order_id",
+          "dataType": "int",
+          "description": "Primary key for each order",
+          "selectable": true,
+          "filterable": true,
+          "groupable": false
+        },
+        {
+          "name": "order_date",
+          "dataType": "datetime",
+          "description": "Transaction timestamp",
+          "selectable": true,
+          "filterable": true,
+          "groupable": true
+        },
+        {
+          "name": "branch_id",
+          "dataType": "int",
+          "description": "FK to branch dimension",
+          "selectable": true,
+          "filterable": true,
+          "groupable": true
+        }
+      ],
+      "semanticColumns": [],
+      "synonyms": ["sales", "orders", "transactions"],
+      "joinHints": ["dbo.sales_orders.branch_id = dbo.branches.branch_id"]
+    }
+  ]
+}

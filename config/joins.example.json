@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "joins": [
+    {
+      "id": "sales_to_branches",
+      "leftSource": "dbo.sales_orders",
+      "rightSource": "dbo.branches",
+      "leftColumn": "branch_id",
+      "rightColumn": "branch_id",
+      "joinType": "inner"
+    },
+    {
+      "id": "sales_to_departments",
+      "leftSource": "dbo.sales_orders",
+      "rightSource": "dbo.departments",
+      "leftColumn": "department_id",
+      "rightColumn": "department_id",
+      "joinType": "inner"
+    },
+    {
+      "id": "sales_to_customers",
+      "leftSource": "dbo.sales_orders",
+      "rightSource": "dbo.customers",
+      "leftColumn": "customer_id",
+      "rightColumn": "customer_id",
+      "joinType": "inner"
+    },
+    {
+      "id": "sales_to_products",
+      "leftSource": "dbo.sales_orders",
+      "rightSource": "dbo.products",
+      "leftColumn": "product_id",
+      "rightColumn": "product_id",
+      "joinType": "inner"
+    },
+    {
+      "id": "notes_to_branches",
+      "leftSource": "dbo.shipment_notes",
+      "rightSource": "dbo.branches",
+      "leftColumn": "branch_id",
+      "rightColumn": "branch_id",
+      "joinType": "inner"
+    }
+  ]
+}
